@@ -1,12 +1,9 @@
+-- Grounded in qmoosa-web4-arbitrum (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol, scripts/rea_inspector.py)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def qmoosa_web4_arbitrumUnitCostWei : Nat := 100000
+def qmoosa_web4_arbitrumMaxCap : Nat := 10000
+def qmoosa_web4_arbitrumDecimals : Nat := 18
+inductive QmoosaWeb4ArbitrumErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
